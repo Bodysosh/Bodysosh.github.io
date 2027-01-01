@@ -217,3 +217,369 @@
         /* --- THE CX ADVANTAGE --- */
         .advantage-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+        }
+        .advantage-card {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
+            padding: 32px; text-align: center; transition: all 0.3s ease;
+        }
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--c-cyan);
+            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.2);
+        }
+        .advantage-icon {
+            font-size: 2rem; margin-bottom: 16px; display: inline-block;
+            background: var(--gradient-main); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .advantage-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+        .advantage-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* --- CASE STUDIES --- */
+        .case-study {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
+            padding: 36px; margin-bottom: 32px; transition: all 0.4s ease;
+            position: relative;
+        }
+        .case-study:hover {
+            border-color: transparent;
+            box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+        }
+        .case-study h3 {
+            font-size: 1.4rem; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+        }
+        .case-study h3::before {
+            content: ""; display: inline-block; width: 10px; height: 10px;
+            background: var(--gradient-main); border-radius: 50%;
+            box-shadow: 0 0 10px var(--c-purple);
+        }
+        .case-grid {
+            display: grid; grid-template-columns: 140px 1fr; gap: 16px; margin-bottom: 16px;
+            align-items: baseline;
+        }
+        .case-label {
+            font-weight: 700; font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--c-purple);
+        }
+        .case-text { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* --- PROCESS --- */
+        .process-steps {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
+        }
+        .step {
+            position: relative; padding: 24px; background: var(--bg-alt);
+            border: 1px solid var(--border); border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .step:hover { border-color: var(--c-cyan); box-shadow: 0 0 20px -5px rgba(6, 182, 212, 0.2); }
+        .step-num {
+            font-size: 2.5rem; font-weight: 800; line-height: 1;
+            background: var(--gradient-main); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; opacity: 0.8; margin-bottom: 12px;
+        }
+        .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- CONTACT / CTA --- */
+        .cta-section {
+            text-align: center; padding: 100px 0;
+            background: linear-gradient(180deg, transparent, var(--bg-alt));
+            border-radius: 24px 24px 0 0; margin-top: 40px;
+        }
+        .cta-section h2 { font-size: 2.2rem; margin-bottom: 16px; }
+        .cta-section p { color: var(--text-muted); max-width: 550px; margin: 0 auto 40px; font-size: 1.1rem; }
+        
+        .cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; border-radius: 50px;
+            border: 2px solid var(--border); font-weight: 600; color: var(--text);
+            transition: all 0.3s;
+        }
+        .btn-outline:hover {
+            border-color: var(--c-pink); color: var(--c-pink);
+            box-shadow: 0 0 20px -5px rgba(236, 72, 153, 0.4);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 32px 0; text-align: center; font-size: 0.85rem;
+            color: var(--text-muted); border-top: 1px solid var(--border);
+        }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+        .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--c-blue); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .orb { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .case-grid { grid-template-columns: 1fr; gap: 4px; }
+            .hero { padding: 60px 0 40px; }
+            nav { gap: 16px; }
+            nav a:not(.theme-toggle) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Abdelrahman</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#advantage">Why Me</a>
+                <a href="#work">Work</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        
+        <div class="container">
+            <h1>Less busywork.<br>Systems that run.</h1>
+            <p>I’m Abdelrahman. By day, I’m a customer satisfaction expert, analyst, and team leader. As a developer, I use that frontline experience to build custom software, automate complex processes, and engineer reliable systems that actually make people’s jobs easier.</p>
+            <a href="#services" class="btn">Find the help you need</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title reveal">What’s <span>slowing you down?</span></h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3>Web & Software Development</h3>
+                    <p>Custom websites and desktop applications. When a standard website isn't the solution that will save your business, I build tailored software to get the job done.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h3>Data & Insights</h3>
+                    <p>Beyond just cleaning messy spreadsheets. I analyze your data to provide the clear, actionable insights your decision-making has been craving for.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                    </div>
+                    <h3>Process Automation</h3>
+                    <p>I don't just script repetitive tasks. I help invent the medium that will hold your process, building custom workflows that run quietly and reliably in the background.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                    </div>
+                    <h3>Systems & Networks</h3>
+                    <p>Setup, configuration, and maintenance of secure networks and infrastructure across multiple operating systems, ensuring your environment stays reliable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantage">
+        <div class="container">
+            <h2 class="section-title reveal">The <span>CX Advantage</span></h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 650px; margin: -30px auto 40px;" class="reveal">
+                Most developers only understand code. My background in customer satisfaction, training, and analysis means I understand <strong>people, processes, and business outcomes</strong>.
+            </p>
+            <div class="advantage-grid">
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>I Know the Pain Points</h3>
+                    <p>I've been the representative drowning in manual data entry. I know exactly which bottlenecks are worth automating first to relieve team stress.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">📊</div>
+                    <h3>Analyst-Grade Data</h3>
+                    <p>I don't just move data around. I understand how it needs to be structured, cleaned, and presented for real, confident business decision-making.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">🎓</div>
+                    <h3>Trainer-Level Handoffs</h3>
+                    <p>As an experienced leader and trainer, I don’t just throw code over the wall. You get clear documentation, a patient walkthrough, and a system your team will actually adopt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <div class="container">
+            <h2 class="section-title reveal">Selected <span>work</span></h2>
+            
+            <div class="case-study reveal">
+                <h3>Private network across two sites</h3>
+                <div class="case-grid">
+                    <span class="case-label">The Build</span>
+                    <span class="case-text">A self-hosted virtual LAN design that lets machines on separate networks find each other as if they shared one. Built around <code>n2n</code> in Docker, with a supernode on a VPS, encrypted with a shared key.</span>
+                </div>
+                <div class="case-grid">
+                    <span class="case-label">The Result</span>
+                    <span class="case-text">Zero monthly SaaS fees, complete data sovereignty, and seamless cross-site communication for the team.</span>
+                </div>
+            </div>
+
+            <div class="case-study reveal">
+                <h3>This portfolio</h3>
+                <div class="case-grid">
+                    <span class="case-label">The Build</span>
+                    <span class="case-text">A single-file, responsive site with light and dark themes, vibrant animations, and absolutely no build step.</span>
+                </div>
+                <div class="case-grid">
+                    <span class="case-label">Source</span>
+                    <span class="case-text"><a href="https://github.com/Bodysosh" target="_blank">See my GitHub →</a></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title reveal">How a project <span>runs</span></h2>
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <h4>Talk it through</h4>
+                    <p>You describe the problem. We agree on what “done” looks like.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">02</div>
+                    <h4>Build in steps</h4>
+                    <p>You see working pieces early and can change course.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">03</div>
+                    <h4>Hand over</h4>
+                    <p>You get the code, the setup notes, and a clear, patient walkthrough.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2 class="reveal">Tell me what you want fixed.</h2>
+            <p class="reveal">A few lines about the problem are enough to start. Let's find the right solution for your business.</p>
+            <div class="cta-links reveal">
+                <a href="tel:+201146320271" class="btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +20 114 632 0271
+                </a>
+                <a href="https://www.linkedin.com/in/abdelrahman-khalid-elsayed/" target="_blank" class="btn-outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Bodysosh" target="_blank" class="btn-outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/abdelrahman-khalid-elsayed/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Bodysosh" target="_blank">GitHub</a>
+                <a href="tel:+201146320271">+20 114 632 0271</a>
+            </div>
+            <p>&copy; 2027 Abdelrahman. Built with clean code, vibrant colors, and no build steps.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        updateIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcons(newTheme);
+        });
+
+        function updateIcons(theme) {
+            if (theme === 'dark') {
+                iconSun.style.display = 'block';
+                iconMoon.style.display = 'none';
+            } else {
+                iconSun.style.display = 'none';
+                iconMoon.style.display = 'block';
+            }
+        }
+
+        const progressBar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100); 
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
