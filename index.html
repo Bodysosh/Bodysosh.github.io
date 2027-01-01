@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdelrahman | Web, Data, Automation & Systems</title>
-    <meta name="description" content="Freelance developer building fast websites, automating busywork, and engineering reliable Linux systems.">
+    <meta name="description" content="Freelance developer and customer satisfaction expert building fast websites, automating busywork, and engineering reliable Linux systems.">
     <style>
         /* --- DYNAMIC COLOR VARIABLES --- */
         :root {
@@ -82,7 +82,7 @@
             padding: 20px 0;
             border-bottom: 1px solid var(--border);
             position: sticky; top: 0;
-            background: rgba(11, 15, 25, 0.8); /* Fallback */
+            background: rgba(11, 15, 25, 0.8); 
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             z-index: 100;
@@ -138,7 +138,7 @@
             opacity: 0;
         }
         .hero p {
-            font-size: 1.2rem; color: var(--text-muted); max-width: 600px;
+            font-size: 1.2rem; color: var(--text-muted); max-width: 650px;
             margin: 0 auto 40px;
             animation: fadeUp 0.8s ease 0.2s forwards; opacity: 0;
         }
@@ -157,7 +157,6 @@
             box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6);
             color: #fff;
         }
-        /* Button Shine Effect */
         .btn::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
@@ -203,18 +202,35 @@
         .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
         .service-card p { font-size: 0.95rem; color: var(--text-muted); }
 
-        /* Individual Card Colors */
         .service-card:nth-child(1) { --card-accent: var(--c-blue); }
         .service-card:nth-child(1) .service-icon { background: rgba(59, 130, 246, 0.15); color: var(--c-blue); }
-        
         .service-card:nth-child(2) { --card-accent: var(--c-green); }
         .service-card:nth-child(2) .service-icon { background: rgba(16, 185, 129, 0.15); color: var(--c-green); }
-        
         .service-card:nth-child(3) { --card-accent: var(--c-orange); }
         .service-card:nth-child(3) .service-icon { background: rgba(245, 158, 11, 0.15); color: var(--c-orange); }
-        
         .service-card:nth-child(4) { --card-accent: var(--c-purple); }
         .service-card:nth-child(4) .service-icon { background: rgba(139, 92, 246, 0.15); color: var(--c-purple); }
+
+        /* --- THE CX ADVANTAGE (NEW SECTION) --- */
+        .advantage-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+        }
+        .advantage-card {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
+            padding: 32px; text-align: center; transition: all 0.3s ease;
+        }
+        .advantage-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--c-cyan);
+            box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.2);
+        }
+        .advantage-icon {
+            font-size: 2rem; margin-bottom: 16px; display: inline-block;
+            background: var(--gradient-main); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .advantage-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+        .advantage-card p { font-size: 0.95rem; color: var(--text-muted); }
 
         /* --- CASE STUDIES (Glowing Borders) --- */
         .case-study {
@@ -305,7 +321,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Scroll Reveal Base */
         .reveal {
             opacity: 0; transform: translateY(40px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
@@ -313,7 +328,6 @@
         }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* Accessibility: Reduce motion */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -323,26 +337,24 @@
             .orb { display: none; }
         }
 
-        /* --- RESPONSIVE --- */
         @media (max-width: 640px) {
             .case-grid { grid-template-columns: 1fr; gap: 4px; }
             .hero { padding: 60px 0 40px; }
             nav { gap: 16px; }
-            nav a:not(.theme-toggle) { display: none; } /* Hide text links on mobile for clean look */
+            nav a:not(.theme-toggle) { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- SCROLL PROGRESS -->
     <div id="progress-bar"></div>
 
-    <!-- HEADER -->
     <header>
         <div class="container header-inner">
             <div class="logo">Abdelrahman</div>
             <nav>
                 <a href="#services">Services</a>
+                <a href="#advantage">Why Me</a>
                 <a href="#work">Work</a>
                 <a href="#contact">Contact</a>
                 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
@@ -353,21 +365,18 @@
         </div>
     </header>
 
-    <!-- HERO -->
     <section class="hero">
-        <!-- Floating Background Orbs -->
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
         
         <div class="container">
             <h1>Less busywork.<br>Systems that run.</h1>
-            <p>I’m Abdelrahman, a freelance developer. I build websites and software, turn data into answers, automate repetitive work and look after Linux systems.</p>
+            <p>I’m Abdelrahman. By day, I’m a customer satisfaction expert, analyst, and team leader. As a developer, I use that frontline experience to build websites, automate repetitive workflows, and engineer reliable systems that actually make people’s jobs easier.</p>
             <a href="#services" class="btn">Find the help you need</a>
         </div>
     </section>
 
-    <!-- SERVICES -->
     <section id="services">
         <div class="container">
             <h2 class="section-title reveal">What’s <span>slowing you down?</span></h2>
@@ -377,21 +386,21 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                     </div>
                     <h3>Web Development</h3>
-                    <p>Custom, lightning-fast sites. No bloated CMS unless you actually need it. Built for speed.</p>
+                    <p>Custom, lightning-fast sites. No bloated CMS unless you actually need it. Built for speed and clarity.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                     </div>
                     <h3>Data & Analytics</h3>
-                    <p>Cleaning messy spreadsheets, building pipelines, or turning raw logs into clear answers.</p>
+                    <p>Cleaning messy spreadsheets, building pipelines, or turning raw logs into clear, actionable answers.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     </div>
                     <h3>Automation</h3>
-                    <p>Replacing manual copy-paste workflows with scripts that run quietly in the background.</p>
+                    <p>Replacing manual copy-paste workflows with scripts that run quietly and reliably in the background.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
@@ -404,7 +413,33 @@
         </div>
     </section>
 
-    <!-- WORK / CASE STUDIES -->
+    <!-- NEW SECTION: THE CX ADVANTAGE -->
+    <section id="advantage">
+        <div class="container">
+            <h2 class="section-title reveal">The <span>CX Advantage</span></h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -30px auto 40px;" class="reveal">
+                Most developers only understand code. My background in customer satisfaction, training, and analysis means I understand <strong>people and processes</strong>.
+            </p>
+            <div class="advantage-grid">
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>I Know the Pain Points</h3>
+                    <p>I've been the representative drowning in manual data entry. I know exactly which bottlenecks are worth automating first to relieve team stress.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">📊</div>
+                    <h3>Analyst-Grade Data</h3>
+                    <p>I don't just move data around. I understand how it needs to be structured, cleaned, and presented for real business decision-making.</p>
+                </div>
+                <div class="advantage-card reveal">
+                    <div class="advantage-icon">🎓</div>
+                    <h3>Trainer-Level Handoffs</h3>
+                    <p>As an experienced leader and trainer, I don’t just throw code over the wall. You get clear documentation, a patient walkthrough, and a system your team will actually adopt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="work">
         <div class="container">
             <h2 class="section-title reveal">Selected <span>work</span></h2>
@@ -417,7 +452,7 @@
                 </div>
                 <div class="case-grid">
                     <span class="case-label">The Result</span>
-                    <span class="case-text">Zero monthly SaaS fees, complete data sovereignty, and seamless cross-site communication.</span>
+                    <span class="case-text">Zero monthly SaaS fees, complete data sovereignty, and seamless cross-site communication for the team.</span>
                 </div>
             </div>
 
@@ -435,7 +470,6 @@
         </div>
     </section>
 
-    <!-- PROCESS -->
     <section id="process">
         <div class="container">
             <h2 class="section-title reveal">How a project <span>runs</span></h2>
@@ -453,13 +487,12 @@
                 <div class="step reveal">
                     <div class="step-num">03</div>
                     <h4>Hand over</h4>
-                    <p>You get the code, the setup notes and a walkthrough.</p>
+                    <p>You get the code, the setup notes, and a clear walkthrough.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT / CTA -->
     <section id="contact" class="cta-section">
         <div class="container">
             <h2 class="reveal">Tell me what you want fixed.</h2>
@@ -471,22 +504,19 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
         <div class="container">
             <p>&copy; 2027 Abdelrahman. Built with clean code, vibrant colors, and no build steps.</p>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
-        // --- Theme Toggle ---
         const themeToggle = document.getElementById('theme-toggle');
         const iconSun = document.getElementById('icon-sun');
         const iconMoon = document.getElementById('icon-moon');
         const html = document.documentElement;
 
-        const savedTheme = localStorage.getItem('theme') || 'dark'; // Defaulting to dark for the vibrant look
+        const savedTheme = localStorage.getItem('theme') || 'dark';
         html.setAttribute('data-theme', savedTheme);
         updateIcons(savedTheme);
 
@@ -508,7 +538,6 @@
             }
         }
 
-        // --- Scroll Progress Bar ---
         const progressBar = document.getElementById('progress-bar');
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
@@ -517,13 +546,10 @@
             progressBar.style.width = scrollPercent + '%';
         });
 
-        // --- Scroll Reveal with Staggering ---
         const revealElements = document.querySelectorAll('.reveal');
-        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
                 if (entry.isIntersecting) {
-                    // Add a slight delay based on the element's position in the grid for a cascading effect
                     setTimeout(() => {
                         entry.target.classList.add('active');
                     }, index * 100); 
