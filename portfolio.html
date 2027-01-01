@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelrahman | Web, Data, Automation & Systems</title>
+    <meta name="description" content="Freelance developer building fast websites, automating busywork, and engineering reliable Linux systems.">
+    <style>
+        /* --- DYNAMIC COLOR VARIABLES --- */
+        :root {
+            --bg: #fafafa;
+            --bg-alt: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #555555;
+            --border: #e5e7eb;
+            
+            /* Vibrant Palette */
+            --c-blue: #3b82f6;
+            --c-purple: #8b5cf6;
+            --c-pink: #ec4899;
+            --c-cyan: #06b6d4;
+            --c-green: #10b981;
+            --c-orange: #f59e0b;
+            
+            --gradient-main: linear-gradient(135deg, var(--c-blue), var(--c-purple), var(--c-pink));
+            --gradient-btn: linear-gradient(135deg, var(--c-blue), var(--c-purple));
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b0f19;
+            --bg-alt: #131a2b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            
+            /* Brighter palette for dark mode contrast */
+            --c-blue: #60a5fa;
+            --c-purple: #a78bfa;
+            --c-pink: #f472b6;
+            --c-cyan: #22d3ee;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* Subtle tech dot-grid background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: -2;
+            opacity: 0.5;
+        }
+
+        a { color: var(--c-blue); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--c-purple); }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: var(--gradient-main); z-index: 1000;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--c-purple);
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0;
+            background: rgba(11, 15, 25, 0.8); /* Fallback */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+        [data-theme="light"] header { background: rgba(250, 250, 250, 0.8); }
+        
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-weight: 800; font-size: 1.2rem; 
+            background: var(--gradient-main); -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+        nav { display: flex; gap: 24px; align-items: center; }
+        nav a { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; position: relative; }
+        nav a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--gradient-main); transition: width 0.3s ease;
+        }
+        nav a:hover { color: var(--text); }
+        nav a:hover::after { width: 100%; }
+        
+        .theme-toggle {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 50%;
+            width: 38px; height: 38px; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; color: var(--text);
+            transition: all 0.3s;
+        }
+        .theme-toggle:hover { border-color: var(--c-purple); transform: rotate(15deg); }
+
+        /* --- HERO & FLOATING ORBS --- */
+        .hero { padding: 100px 0 80px; text-align: center; position: relative; }
+        
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3;
+            z-index: -1; animation: float 12s infinite ease-in-out;
+        }
+        .orb-1 { width: 350px; height: 350px; background: var(--c-blue); top: 0%; left: 10%; }
+        .orb-2 { width: 300px; height: 300px; background: var(--c-pink); top: 20%; right: 5%; animation-delay: -4s; }
+        .orb-3 { width: 250px; height: 250px; background: var(--c-purple); bottom: -10%; left: 30%; animation-delay: -8s; }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: fadeUp 0.8s ease forwards, gradientShift 6s ease infinite;
+            opacity: 0;
+        }
+        .hero p {
+            font-size: 1.2rem; color: var(--text-muted); max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeUp 0.8s ease 0.2s forwards; opacity: 0;
+        }
+        
+        .btn {
+            display: inline-block; padding: 14px 32px; border-radius: 50px;
+            font-weight: 600; font-size: 1rem; color: #fff;
+            background: var(--gradient-btn);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative; overflow: hidden;
+            animation: fadeUp 0.8s ease 0.4s forwards; opacity: 0;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6);
+            color: #fff;
+        }
+        /* Button Shine Effect */
+        .btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        .btn:hover::after { left: 100%; }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 0; }
+        .section-title {
+            font-size: 2rem; font-weight: 800; margin-bottom: 48px;
+            letter-spacing: -0.02em; text-align: center;
+        }
+        .section-title span {
+            background: var(--gradient-main); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- SERVICES GRID (Colorful) --- */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+        }
+        .service-card {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
+            padding: 28px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--card-accent); transform: scaleX(0); transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .service-card:hover { transform: translateY(-8px); border-color: transparent; }
+        .service-card:hover::before { transform: scaleX(1); }
+        
+        .service-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; transition: transform 0.4s;
+        }
+        .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+        
+        .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+        .service-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* Individual Card Colors */
+        .service-card:nth-child(1) { --card-accent: var(--c-blue); }
+        .service-card:nth-child(1) .service-icon { background: rgba(59, 130, 246, 0.15); color: var(--c-blue); }
+        
+        .service-card:nth-child(2) { --card-accent: var(--c-green); }
+        .service-card:nth-child(2) .service-icon { background: rgba(16, 185, 129, 0.15); color: var(--c-green); }
+        
+        .service-card:nth-child(3) { --card-accent: var(--c-orange); }
+        .service-card:nth-child(3) .service-icon { background: rgba(245, 158, 11, 0.15); color: var(--c-orange); }
+        
+        .service-card:nth-child(4) { --card-accent: var(--c-purple); }
+        .service-card:nth-child(4) .service-icon { background: rgba(139, 92, 246, 0.15); color: var(--c-purple); }
+
+        /* --- CASE STUDIES (Glowing Borders) --- */
+        .case-study {
+            background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
+            padding: 36px; margin-bottom: 32px; transition: all 0.4s ease;
+            position: relative;
+        }
+        .case-study:hover {
+            border-color: transparent;
+            box-shadow: 0 0 30px -5px rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+        }
+        .case-study h3 {
+            font-size: 1.4rem; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+        }
+        .case-study h3::before {
+            content: ""; display: inline-block; width: 10px; height: 10px;
+            background: var(--gradient-main); border-radius: 50%;
+            box-shadow: 0 0 10px var(--c-purple);
+        }
+        .case-grid {
+            display: grid; grid-template-columns: 140px 1fr; gap: 16px; margin-bottom: 16px;
+            align-items: baseline;
+        }
+        .case-label {
+            font-weight: 700; font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--c-purple);
+        }
+        .case-text { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* --- PROCESS (Staggered) --- */
+        .process-steps {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
+        }
+        .step {
+            position: relative; padding: 24px; background: var(--bg-alt);
+            border: 1px solid var(--border); border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .step:hover { border-color: var(--c-cyan); box-shadow: 0 0 20px -5px rgba(6, 182, 212, 0.2); }
+        .step-num {
+            font-size: 2.5rem; font-weight: 800; line-height: 1;
+            background: var(--gradient-main); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; opacity: 0.8; margin-bottom: 12px;
+        }
+        .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .step p { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* --- CONTACT / CTA --- */
+        .cta-section {
+            text-align: center; padding: 100px 0;
+            background: linear-gradient(180deg, transparent, var(--bg-alt));
+            border-radius: 24px 24px 0 0; margin-top: 40px;
+        }
+        .cta-section h2 { font-size: 2.2rem; margin-bottom: 16px; }
+        .cta-section p { color: var(--text-muted); max-width: 550px; margin: 0 auto 40px; font-size: 1.1rem; }
+        
+        .cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-outline {
+            display: inline-block; padding: 14px 32px; border-radius: 50px;
+            border: 2px solid var(--border); font-weight: 600; color: var(--text);
+            transition: all 0.3s;
+        }
+        .btn-outline:hover {
+            border-color: var(--c-pink); color: var(--c-pink);
+            box-shadow: 0 0 20px -5px rgba(236, 72, 153, 0.4);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 32px 0; text-align: center; font-size: 0.85rem;
+            color: var(--text-muted); border-top: 1px solid var(--border);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Reveal Base */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Accessibility: Reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .orb { display: none; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 640px) {
+            .case-grid { grid-template-columns: 1fr; gap: 4px; }
+            .hero { padding: 60px 0 40px; }
+            nav { gap: 16px; }
+            nav a:not(.theme-toggle) { display: none; } /* Hide text links on mobile for clean look */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCROLL PROGRESS -->
+    <div id="progress-bar"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Abdelrahman</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Floating Background Orbs -->
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        
+        <div class="container">
+            <h1>Less busywork.<br>Systems that run.</h1>
+            <p>I’m Abdelrahman, a freelance developer. I build websites and software, turn data into answers, automate repetitive work and look after Linux systems.</p>
+            <a href="#services" class="btn">Find the help you need</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title reveal">What’s <span>slowing you down?</span></h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom, lightning-fast sites. No bloated CMS unless you actually need it. Built for speed.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h3>Data & Analytics</h3>
+                    <p>Cleaning messy spreadsheets, building pipelines, or turning raw logs into clear answers.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>Automation</h3>
+                    <p>Replacing manual copy-paste workflows with scripts that run quietly in the background.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                    </div>
+                    <h3>Systems & DevOps</h3>
+                    <p>Debian/Linux VPS setup, Docker containerization, and secure networks that stay fixed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK / CASE STUDIES -->
+    <section id="work">
+        <div class="container">
+            <h2 class="section-title reveal">Selected <span>work</span></h2>
+            
+            <div class="case-study reveal">
+                <h3>Private network across two sites</h3>
+                <div class="case-grid">
+                    <span class="case-label">The Build</span>
+                    <span class="case-text">A self-hosted virtual LAN design that lets machines on separate networks find each other as if they shared one. Built around <code>n2n</code> in Docker, with a supernode on a Debian VPS, encrypted with a shared key.</span>
+                </div>
+                <div class="case-grid">
+                    <span class="case-label">The Result</span>
+                    <span class="case-text">Zero monthly SaaS fees, complete data sovereignty, and seamless cross-site communication.</span>
+                </div>
+            </div>
+
+            <div class="case-study reveal">
+                <h3>This portfolio</h3>
+                <div class="case-grid">
+                    <span class="case-label">The Build</span>
+                    <span class="case-text">A single-file, responsive site with light and dark themes, vibrant animations, and absolutely no build step.</span>
+                </div>
+                <div class="case-grid">
+                    <span class="case-label">Source</span>
+                    <span class="case-text"><a href="https://github.com/Bodysosh" target="_blank">See my GitHub →</a></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title reveal">How a project <span>runs</span></h2>
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <h4>Talk it through</h4>
+                    <p>You describe the problem. We agree on what “done” looks like.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">02</div>
+                    <h4>Build in steps</h4>
+                    <p>You see working pieces early and can change course.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">03</div>
+                    <h4>Hand over</h4>
+                    <p>You get the code, the setup notes and a walkthrough.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / CTA -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2 class="reveal">Tell me what you want fixed.</h2>
+            <p class="reveal">A few lines about the problem are enough to start.</p>
+            <div class="cta-links reveal">
+                <a href="mailto:hello@yourdomain.com?subject=Project%20Inquiry" class="btn">Start a conversation</a>
+                <a href="https://github.com/Bodysosh" target="_blank" class="btn-outline">Find me on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2027 Abdelrahman. Built with clean code, vibrant colors, and no build steps.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- Theme Toggle ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark'; // Defaulting to dark for the vibrant look
+        html.setAttribute('data-theme', savedTheme);
+        updateIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcons(newTheme);
+        });
+
+        function updateIcons(theme) {
+            if (theme === 'dark') {
+                iconSun.style.display = 'block';
+                iconMoon.style.display = 'none';
+            } else {
+                iconSun.style.display = 'none';
+                iconMoon.style.display = 'block';
+            }
+        }
+
+        // --- Scroll Progress Bar ---
+        const progressBar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        // --- Scroll Reveal with Staggering ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add a slight delay based on the element's position in the grid for a cascading effect
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, index * 100); 
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
