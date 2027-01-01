@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdelrahman | Web, Software, Data, Automation & Systems</title>
+    <title>Abdelrahman Khalid - Aftermath Solutions</title>
     <meta name="description" content="Freelance developer and customer satisfaction expert building fast websites, custom software, automating processes, and engineering reliable systems.">
     <style>
         /* --- DYNAMIC COLOR VARIABLES --- */
@@ -25,7 +25,7 @@
             --gradient-main: linear-gradient(135deg, var(--c-blue), var(--c-purple), var(--c-pink));
             --gradient-btn: linear-gradient(135deg, var(--c-blue), var(--c-purple));
         }
-
+ 
         [data-theme="dark"] {
             --bg: #0b0f19;
             --bg-alt: #131a2b;
@@ -39,7 +39,7 @@
             --c-pink: #f472b6;
             --c-cyan: #22d3ee;
         }
-
+ 
         /* --- RESET & BASE --- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -52,7 +52,7 @@
             transition: background-color 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
         }
-
+ 
         /* Subtle tech dot-grid background */
         body::before {
             content: "";
@@ -63,12 +63,12 @@
             z-index: -2;
             opacity: 0.5;
         }
-
+ 
         a { color: var(--c-blue); text-decoration: none; transition: color 0.2s; }
         a:hover { color: var(--c-purple); }
-
+ 
         .container { max-width: 950px; margin: 0 auto; padding: 0 24px; position: relative; }
-
+ 
         /* --- SCROLL PROGRESS BAR --- */
         #progress-bar {
             position: fixed; top: 0; left: 0; height: 3px; width: 0%;
@@ -76,7 +76,7 @@
             transition: width 0.1s linear;
             box-shadow: 0 0 10px var(--c-purple);
         }
-
+ 
         /* --- HEADER --- */
         header {
             padding: 20px 0;
@@ -112,7 +112,7 @@
             transition: all 0.3s;
         }
         .theme-toggle:hover { border-color: var(--c-purple); transform: rotate(15deg); }
-
+ 
         /* --- HERO & FLOATING ORBS --- */
         .hero { padding: 100px 0 80px; text-align: center; position: relative; }
         
@@ -123,7 +123,7 @@
         .orb-1 { width: 350px; height: 350px; background: var(--c-blue); top: 0%; left: 10%; }
         .orb-2 { width: 300px; height: 300px; background: var(--c-pink); top: 20%; right: 5%; animation-delay: -4s; }
         .orb-3 { width: 250px; height: 250px; background: var(--c-purple); bottom: -10%; left: 30%; animation-delay: -8s; }
-
+ 
         .hero h1 {
             font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 800;
@@ -163,7 +163,7 @@
             transition: left 0.6s;
         }
         .btn:hover::after { left: 100%; }
-
+ 
         /* --- SECTIONS --- */
         section { padding: 80px 0; }
         .section-title {
@@ -174,7 +174,7 @@
             background: var(--gradient-main); -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
+ 
         /* --- SERVICES GRID --- */
         .services-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
@@ -201,7 +201,7 @@
         
         .service-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
         .service-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
-
+ 
         .service-card:nth-child(1) { --card-accent: var(--c-blue); }
         .service-card:nth-child(1) .service-icon { background: rgba(59, 130, 246, 0.15); color: var(--c-blue); }
         
@@ -213,7 +213,7 @@
         
         .service-card:nth-child(4) { --card-accent: var(--c-purple); }
         .service-card:nth-child(4) .service-icon { background: rgba(139, 92, 246, 0.15); color: var(--c-purple); }
-
+ 
         /* --- THE CX ADVANTAGE --- */
         .advantage-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
@@ -234,7 +234,7 @@
         }
         .advantage-card h3 { font-size: 1.15rem; margin-bottom: 12px; }
         .advantage-card p { font-size: 0.95rem; color: var(--text-muted); }
-
+ 
         /* --- CASE STUDIES --- */
         .case-study {
             background: var(--bg-alt); border: 1px solid var(--border); border-radius: 16px;
@@ -263,7 +263,7 @@
             letter-spacing: 0.05em; color: var(--c-purple);
         }
         .case-text { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
-
+ 
         /* --- PROCESS --- */
         .process-steps {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
@@ -281,7 +281,7 @@
         }
         .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
         .step p { font-size: 0.9rem; color: var(--text-muted); }
-
+ 
         /* --- CONTACT / CTA --- */
         .cta-section {
             text-align: center; padding: 100px 0;
@@ -291,6 +291,7 @@
         .cta-section h2 { font-size: 2.2rem; margin-bottom: 16px; }
         .cta-section p { color: var(--text-muted); max-width: 550px; margin: 0 auto 40px; font-size: 1.1rem; }
         
+        .cta-links .btn { opacity: 1; animation: none; display: inline-flex; align-items: center; gap: 8px; }
         .cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
         .btn-outline {
             display: inline-flex; align-items: center; gap: 8px;
@@ -302,7 +303,7 @@
             border-color: var(--c-pink); color: var(--c-pink);
             box-shadow: 0 0 20px -5px rgba(236, 72, 153, 0.4);
         }
-
+ 
         /* --- FOOTER --- */
         footer {
             padding: 32px 0; text-align: center; font-size: 0.85rem;
@@ -311,7 +312,7 @@
         .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
         .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
         .footer-links a:hover { color: var(--c-blue); }
-
+ 
         /* --- ANIMATIONS --- */
         @keyframes gradientShift {
             0% { background-position: 0% 50%; }
@@ -327,14 +328,14 @@
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
+ 
         .reveal {
             opacity: 0; transform: translateY(40px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
                         transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active { opacity: 1; transform: translateY(0); }
-
+ 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -343,7 +344,7 @@
             }
             .orb { display: none; }
         }
-
+ 
         @media (max-width: 640px) {
             .case-grid { grid-template-columns: 1fr; gap: 4px; }
             .hero { padding: 60px 0 40px; }
@@ -353,9 +354,9 @@
     </style>
 </head>
 <body>
-
+ 
     <div id="progress-bar"></div>
-
+ 
     <header>
         <div class="container header-inner">
             <div class="logo">Abdelrahman</div>
@@ -371,102 +372,102 @@
             </nav>
         </div>
     </header>
-
+ 
     <section class="hero">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
         <div class="orb orb-3"></div>
         
         <div class="container">
-            <h1>Less busywork.<br>Systems that run.</h1>
-            <p>I’m Abdelrahman. By day, I’m a customer satisfaction expert, analyst, and team leader. As a developer, I use that frontline experience to build custom software, automate complex processes, and engineer reliable systems that actually make people’s jobs easier.</p>
-            <a href="#services" class="btn">Find the help you need</a>
+            <h1>Less manual work.<br>Reliable systems.</h1>
+            <p>I’m Abdelrahman. I develop web applications, analyze data and automate business processes, drawing on frontline experience as a customer satisfaction analyst and team leader.</p>
+            <a href="#services" class="btn">View services</a>
         </div>
     </section>
-
+ 
     <section id="services">
         <div class="container">
-            <h2 class="section-title reveal">What’s <span>slowing you down?</span></h2>
+            <h2 class="section-title reveal">Where can <span>I help?</span></h2>
             <div class="services-grid">
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                     </div>
                     <h3>Web & Software Development</h3>
-                    <p>Custom websites and desktop applications. When a standard website isn't the solution that will save your business, I build tailored software to get the job done.</p>
+                    <p>Websites and desktop applications designed around your workflows, such as internal tools that replace shared spreadsheets.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                     </div>
                     <h3>Data & Insights</h3>
-                    <p>Beyond just cleaning messy spreadsheets. I analyze your data to provide the clear, actionable insights your decision-making has been craving for.</p>
+                    <p>Data preparation, analysis and clear reporting to support informed decisions, including performance dashboards.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
                     </div>
                     <h3>Process Automation</h3>
-                    <p>I don't just script repetitive tasks. I help invent the medium that will hold your process, building custom workflows that run quietly and reliably in the background.</p>
+                    <p>Automation of repetitive tasks, such as consolidating Excel reports, through dependable workflows that run in the background.</p>
                 </div>
                 <div class="service-card reveal">
                     <div class="service-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
                     </div>
                     <h3>Systems & Networks</h3>
-                    <p>Setup, configuration, and maintenance of secure networks and infrastructure across multiple operating systems, ensuring your environment stays reliable.</p>
+                    <p>Installation, configuration and maintenance of secure, reliable networks and infrastructure across multiple operating systems.</p>
                 </div>
             </div>
         </div>
     </section>
-
+ 
     <section id="advantage">
         <div class="container">
             <h2 class="section-title reveal">The <span>CX Advantage</span></h2>
             <p style="text-align: center; color: var(--text-muted); max-width: 650px; margin: -30px auto 40px;" class="reveal">
-                Most developers only understand code. My background in customer satisfaction, training, and analysis means I understand <strong>people, processes, and business outcomes</strong>.
+                Technical skill backed by experience in customer satisfaction, training and analysis, with a focus on <strong>people, processes, and business outcomes</strong>.
             </p>
             <div class="advantage-grid">
                 <div class="advantage-card reveal">
                     <div class="advantage-icon">🎯</div>
-                    <h3>I Know the Pain Points</h3>
-                    <p>I've been the representative drowning in manual data entry. I know exactly which bottlenecks are worth automating first to relieve team stress.</p>
+                    <h3>Firsthand Insight</h3>
+                    <p>Having handled manual data entry myself, I can identify which bottlenecks to automate first.</p>
                 </div>
                 <div class="advantage-card reveal">
                     <div class="advantage-icon">📊</div>
                     <h3>Analyst-Grade Data</h3>
-                    <p>I don't just move data around. I understand how it needs to be structured, cleaned, and presented for real, confident business decision-making.</p>
+                    <p>Data is structured, cleaned and presented so that decisions can be made with confidence.</p>
                 </div>
                 <div class="advantage-card reveal">
                     <div class="advantage-icon">🎓</div>
-                    <h3>Trainer-Level Handoffs</h3>
-                    <p>As an experienced leader and trainer, I don’t just throw code over the wall. You get clear documentation, a patient walkthrough, and a system your team will actually adopt.</p>
+                    <h3>Thorough Handover</h3>
+                    <p>Drawing on my experience as a leader and trainer, I provide clear documentation, a guided walkthrough and support for team adoption.</p>
                 </div>
             </div>
         </div>
     </section>
-
+ 
     <section id="work">
         <div class="container">
             <h2 class="section-title reveal">Selected <span>work</span></h2>
             
             <div class="case-study reveal">
-                <h3>Private network across two sites</h3>
+                <h3>Personal project: private network across two sites</h3>
                 <div class="case-grid">
                     <span class="case-label">The Build</span>
                     <span class="case-text">A self-hosted virtual LAN design that lets machines on separate networks find each other as if they shared one. Built around <code>n2n</code> in Docker, with a supernode on a VPS, encrypted with a shared key.</span>
                 </div>
                 <div class="case-grid">
-                    <span class="case-label">The Result</span>
-                    <span class="case-text">Zero monthly SaaS fees, complete data sovereignty, and seamless cross-site communication for the team.</span>
+                    <span class="case-label">The Goal</span>
+                    <span class="case-text">LAN gaming across two separate networks, with no SaaS subscription and full control of the setup.</span>
                 </div>
             </div>
-
+ 
             <div class="case-study reveal">
                 <h3>This portfolio</h3>
                 <div class="case-grid">
                     <span class="case-label">The Build</span>
-                    <span class="case-text">A single-file, responsive site with light and dark themes, vibrant animations, and absolutely no build step.</span>
+                    <span class="case-text">A single-file, responsive site with light and dark themes, animated transitions and no build step.</span>
                 </div>
                 <div class="case-grid">
                     <span class="case-label">Source</span>
@@ -475,39 +476,40 @@
             </div>
         </div>
     </section>
-
+ 
     <section id="process">
         <div class="container">
             <h2 class="section-title reveal">How a project <span>runs</span></h2>
             <div class="process-steps">
                 <div class="step reveal">
                     <div class="step-num">01</div>
-                    <h4>Talk it through</h4>
-                    <p>You describe the problem. We agree on what “done” looks like.</p>
+                    <h4>Discovery</h4>
+                    <p>We define the problem and agree on the success criteria.</p>
                 </div>
                 <div class="step reveal">
                     <div class="step-num">02</div>
-                    <h4>Build in steps</h4>
-                    <p>You see working pieces early and can change course.</p>
+                    <h4>Iterative development</h4>
+                    <p>You review working increments early and can adjust direction.</p>
                 </div>
                 <div class="step reveal">
                     <div class="step-num">03</div>
-                    <h4>Hand over</h4>
-                    <p>You get the code, the setup notes, and a clear, patient walkthrough.</p>
+                    <h4>Handover</h4>
+                    <p>You receive the source code, setup documentation and a guided walkthrough.</p>
                 </div>
             </div>
         </div>
     </section>
-
+ 
     <section id="contact" class="cta-section">
         <div class="container">
-            <h2 class="reveal">Tell me what you want fixed.</h2>
-            <p class="reveal">A few lines about the problem are enough to start. Let's find the right solution for your business.</p>
+            <h2 class="reveal">Let’s discuss your project.</h2>
+            <p class="reveal">Send a brief description of the problem, and we can identify the right solution for your business.</p>
             <div class="cta-links reveal">
-                <a href="tel:+201146320271" class="btn">
+                <a href="https://wa.me/201146320271" target="_blank" rel="noopener" class="btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    +20 114 632 0271
+                    Contact me on WhatsApp
                 </a>
+                <a href="tel:+201146320271" class="btn-outline">Call +20 114 632 0271</a>
                 <a href="https://www.linkedin.com/in/abdelrahman-khalid-elsayed/" target="_blank" class="btn-outline">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                     LinkedIn
@@ -519,7 +521,7 @@
             </div>
         </div>
     </section>
-
+ 
     <footer>
         <div class="container">
             <div class="footer-links">
@@ -527,20 +529,20 @@
                 <a href="https://github.com/Bodysosh" target="_blank">GitHub</a>
                 <a href="tel:+201146320271">+20 114 632 0271</a>
             </div>
-            <p>&copy; 2027 Abdelrahman. Built with clean code, vibrant colors, and no build steps.</p>
+            <p>&copy; 2027 Abdelrahman. All rights reserved.</p>
         </div>
     </footer>
-
+ 
     <script>
         const themeToggle = document.getElementById('theme-toggle');
         const iconSun = document.getElementById('icon-sun');
         const iconMoon = document.getElementById('icon-moon');
         const html = document.documentElement;
-
+ 
         const savedTheme = localStorage.getItem('theme') || 'dark';
         html.setAttribute('data-theme', savedTheme);
         updateIcons(savedTheme);
-
+ 
         themeToggle.addEventListener('click', () => {
             const currentTheme = html.getAttribute('data-theme');
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
@@ -548,7 +550,7 @@
             localStorage.setItem('theme', newTheme);
             updateIcons(newTheme);
         });
-
+ 
         function updateIcons(theme) {
             if (theme === 'dark') {
                 iconSun.style.display = 'block';
@@ -558,7 +560,7 @@
                 iconMoon.style.display = 'block';
             }
         }
-
+ 
         const progressBar = document.getElementById('progress-bar');
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
@@ -566,7 +568,7 @@
             const scrollPercent = (scrollTop / docHeight) * 100;
             progressBar.style.width = scrollPercent + '%';
         });
-
+ 
         const revealElements = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry, index) => {
@@ -578,7 +580,7 @@
                 }
             });
         }, { threshold: 0.15 });
-
+ 
         revealElements.forEach(el => observer.observe(el));
     </script>
 </body>
